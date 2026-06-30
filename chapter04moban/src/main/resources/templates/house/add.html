@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增房源 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+    <div class="main-area">
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i>新增房源</h2>
+            </div>
+
+            <div class="form-card">
+                <div class="form-header"><h3>房源基本信息</h3></div>
+                <div class="form-body">
+                    <form th:action="@{/house/add}" method="post">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>房源名称 <span style="color:var(--rose);">*</span></label>
+                                <input type="text" name="title" placeholder="如：阳光花园精致两居室" required>
+                            </div>
+                            <div class="form-group">
+                                <label>房源编号 <span style="color:var(--rose);">*</span></label>
+                                <input type="text" name="houseNo" placeholder="如：H20250031" required>
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>房屋类型</label>
+                                <select name="type">
+                                    <option value="公寓">公寓</option>
+                                    <option value="普通住宅">普通住宅</option>
+                                    <option value="别墅">别墅</option>
+                                    <option value="合租">合租</option>
+                                    <option value="loft">loft</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>面积(m²)</label>
+                                <input type="number" step="0.01" name="area" placeholder="如：78.50">
+                            </div>
+                            <div class="form-group">
+                                <label>月租金(元)</label>
+                                <input type="number" step="0.01" name="rentPrice" placeholder="如：3200.00">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>押金(元)</label>
+                                <input type="number" step="0.01" name="deposit" placeholder="如：3200.00">
+                            </div>
+                            <div class="form-group">
+                                <label>卧室数</label>
+                                <input type="number" name="bedrooms" value="1" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>客厅数</label>
+                                <input type="number" name="livingRooms" value="1" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>所在楼层</label>
+                                <input type="number" name="floor" placeholder="如：12">
+                            </div>
+                            <div class="form-group">
+                                <label>总楼层</label>
+                                <input type="number" name="totalFloors" placeholder="如：28">
+                            </div>
+                            <div class="form-group">
+                                <label>装修情况</label>
+                                <select name="decoration">
+                                    <option value="豪装">豪装</option>
+                                    <option value="精装" selected>精装</option>
+                                    <option value="简装">简装</option>
+                                    <option value="毛坯">毛坯</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>省</label>
+                                <input type="text" name="province" placeholder="如：广东省">
+                            </div>
+                            <div class="form-group">
+                                <label>市</label>
+                                <input type="text" name="city" placeholder="如：深圳市">
+                            </div>
+                            <div class="form-group">
+                                <label>区</label>
+                                <input type="text" name="district" placeholder="如：南山区">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>详细地址</label>
+                                <input type="text" name="address" placeholder="如：科技园路128号阳光花园3栋1202">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>朝向</label>
+                                <select name="orientation">
+                                    <option value="南">南</option>
+                                    <option value="北">北</option>
+                                    <option value="东">东</option>
+                                    <option value="西">西</option>
+                                    <option value="南北">南北</option>
+                                    <option value="东南">东南</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>状态</label>
+                                <select name="status">
+                                    <option value="待租">待租</option>
+                                    <option value="已租">已租</option>
+                                    <option value="下架">下架</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>房东</label>
+                                <select name="landlordId">
+                                    <option th:each="l : ${landlords}" th:value="${l.id}" th:text="${l.realName}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>配套设施</label>
+                                <div class="check-group">
+                                    <label><input type="checkbox" name="hasElevator" value="1"> 电梯</label>
+                                    <label><input type="checkbox" name="hasParking" value="1"> 车位</label>
+                                    <label><input type="checkbox" name="hasHeating" value="1"> 暖气</label>
+                                    <label><input type="checkbox" name="hasAc" value="1"> 空调</label>
+                                    <label><input type="checkbox" name="hasWifi" value="1"> WiFi</label>
+                                    <label><input type="checkbox" name="hasBalcony" value="1"> 阳台</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="form-group full">
+                                <label>房源描述</label>
+                                <textarea name="description" rows="3" placeholder="描述房源的特色、周边配套、交通等信息..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> 保存</button>
+                            <a th:href="@{/house/list}" class="btn btn-outline">返回</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>

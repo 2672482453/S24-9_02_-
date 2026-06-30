@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑合同 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+    <div class="main-area">
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-pen-to-square" style="color:var(--primary);margin-right:8px;"></i>编辑合同</h2>
+            </div>
+
+            <div class="form-card">
+                <div class="form-header"><h3>编辑合同信息</h3></div>
+                <div class="form-body">
+                    <form th:action="@{/order/update}" method="post">
+                        <input type="hidden" name="id" th:value="${order.id}">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>合同编号 <span style="color:var(--rose);">*</span></label>
+                                <input type="text" name="orderNo" th:value="${order.orderNo}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>房源</label>
+                                <select name="houseId">
+                                    <option th:each="h : ${houses}" th:value="${h.id}"
+                                            th:text="${h.title + ' (' + h.houseNo + ')'}"
+                                            th:selected="${h.id == order.houseId}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>租客</label>
+                                <select name="tenantId">
+                                    <option th:each="t : ${tenants}" th:value="${t.id}"
+                                            th:text="${t.realName}" th:selected="${t.id == order.tenantId}"></option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>房东</label>
+                                <select name="landlordId">
+                                    <option th:each="l : ${landlords}" th:value="${l.id}"
+                                            th:text="${l.realName}" th:selected="${l.id == order.landlordId}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>月租金(元)</label>
+                                <input type="number" step="0.01" name="rentPrice" th:value="${order.rentPrice}">
+                            </div>
+                            <div class="form-group">
+                                <label>押金(元)</label>
+                                <input type="number" step="0.01" name="deposit" th:value="${order.deposit}">
+                            </div>
+                            <div class="form-group">
+                                <label>状态</label>
+                                <select name="status">
+                                    <option value="进行中" th:selected="${order.status == '进行中'}">进行中</option>
+                                    <option value="已退租" th:selected="${order.status == '已退租'}">已退租</option>
+                                    <option value="已取消" th:selected="${order.status == '已取消'}">已取消</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>起租日期</label>
+                                <input type="date" name="startDate" th:value="${order.startDate}">
+                            </div>
+                            <div class="form-group">
+                                <label>截止日期</label>
+                                <input type="date" name="endDate" th:value="${order.endDate}">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> 保存修改</button>
+                            <a th:href="@{/order/list}" class="btn btn-outline">返回</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>

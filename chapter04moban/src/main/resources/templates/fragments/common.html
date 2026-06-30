@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+
+<!-- ==================== Sidebar Fragment ==================== -->
+<aside class="sidebar" th:fragment="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">H</div>
+        <span class="logo-text">租房管理系统</span>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section">主菜单</div>
+        <a th:href="@{/}" th:classappend="${#httpServletRequest.requestURI == '/' ? 'active' : ''}">
+            <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+            <span class="nav-label">数据面板</span>
+        </a>
+        <div class="nav-section">业务管理</div>
+        <a th:href="@{/house/list}" th:classappend="${#strings.startsWith(#httpServletRequest.requestURI, '/house') ? 'active' : ''}">
+            <span class="nav-icon"><i class="fa-solid fa-building"></i></span>
+            <span class="nav-label">房源管理</span>
+        </a>
+        <a th:href="@{/order/list}" th:classappend="${#strings.startsWith(#httpServletRequest.requestURI, '/order') ? 'active' : ''}">
+            <span class="nav-icon"><i class="fa-solid fa-file-contract"></i></span>
+            <span class="nav-label">合同管理</span>
+        </a>
+        <a th:href="@{/tenant/list}" th:classappend="${#strings.startsWith(#httpServletRequest.requestURI, '/tenant') ? 'active' : ''}">
+            <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+            <span class="nav-label">租客管理</span>
+        </a>
+        <a th:href="@{/viewing/list}" th:classappend="${#strings.startsWith(#httpServletRequest.requestURI, '/viewing') ? 'active' : ''}">
+            <span class="nav-icon"><i class="fa-solid fa-calendar-check"></i></span>
+            <span class="nav-label">看房预约</span>
+        </a>
+    </nav>
+    <div class="sidebar-user">
+        <div class="avatar" th:text="${#session.getAttribute('loginUser')?.realName?.charAt(0) ?: 'U'}">U</div>
+        <div class="user-info">
+            <div class="user-name" th:text="${#session.getAttribute('loginUser')?.realName ?: '用户'}">用户</div>
+            <div class="user-role" th:text="${#session.getAttribute('loginUser')?.role ?: ''}">角色</div>
+        </div>
+        <a th:href="@{/logout}" class="logout-btn" title="退出登录"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</aside>
+
+<!-- ==================== Topbar Fragment ==================== -->
+<nav class="topbar" th:fragment="topbar">
+    <div class="breadcrumb">
+        <span th:text="${pageTitle ?: '首页'}">首页</span>
+    </div>
+    <div class="topbar-actions">
+        <span class="topbar-date" id="currentDate"></span>
+        <span style="font-size:13px;color:var(--text-secondary);">
+            <i class="fa-regular fa-user"></i>
+            <span th:text="${#session.getAttribute('loginUser')?.realName ?: ''}"></span>
+        </span>
+    </div>
+</nav>
+
+<script th:fragment="base-js">
+    // Display current date
+    (function() {
+        var now = new Date();
+        var options = { year:'numeric', month:'long', day:'numeric', weekday:'long' };
+        var el = document.getElementById('currentDate');
+        if (el) el.textContent = now.toLocaleDateString('zh-CN', options);
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据面板 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+
+    <!-- Main -->
+    <div class="main-area">
+        <!-- Topbar -->
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-house" style="color:var(--primary);margin-right:8px;"></i>数据面板</h2>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon primary"><i class="fa-solid fa-building"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${totalHouses}">30</div>
+                        <div class="stat-label">房源总数</div>
+                        <div class="stat-sub" th:text="'待租 ' + ${availableHouses} + ' | 已租 ' + ${rentedHouses}"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${rentalRate + '%'}">23%</div>
+                        <div class="stat-label">出租率</div>
+                        <div class="stat-sub" th:text="${rentedHouses} + '/' + ${totalHouses} + ' 套已租'"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon coral"><i class="fa-solid fa-coins"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="'¥' + ${pendingRent}">0</div>
+                        <div class="stat-label">待收月租金</div>
+                        <div class="stat-sub" th:text="${activeOrders} + ' 份进行中合同'"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon rose"><i class="fa-regular fa-clock"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" th:text="${pendingViewings}">15</div>
+                        <div class="stat-label">待处理预约</div>
+                        <div class="stat-sub">看房预约待确认</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a th:href="@{/house/toAdd}" class="quick-action">
+                    <div class="qa-icon" style="background:var(--primary-pale);color:var(--primary-dark);">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <div class="qa-label">新增房源</div>
+                </a>
+                <a th:href="@{/order/toAdd}" class="quick-action">
+                    <div class="qa-icon" style="background:var(--green-light);color:var(--green-dark);">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div class="qa-label">签订合同</div>
+                </a>
+                <a th:href="@{/viewing/list}" class="quick-action">
+                    <div class="qa-icon" style="background:var(--coral-light);color:var(--coral-dark);">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="qa-label">看房预约</div>
+                </a>
+                <a th:href="@{/house/list}" class="quick-action">
+                    <div class="qa-icon" style="background:var(--primary-pale);color:var(--primary-dark);">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div class="qa-label">浏览房源</div>
+                </a>
+            </div>
+
+            <!-- Module Cards Row -->
+            <div class="module-grid">
+                <!-- Recent Houses -->
+                <div class="module-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-building" style="color:var(--primary);margin-right:6px;"></i>房源概览</h4>
+                        <a th:href="@{/house/list}" class="btn btn-outline btn-sm">查看全部</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-item">
+                            <span>总房源</span>
+                            <strong th:text="${totalHouses}">30</strong>
+                        </div>
+                        <div class="card-item">
+                            <span>待租房源</span>
+                            <span class="badge badge-success" th:text="${availableHouses}">23</span>
+                        </div>
+                        <div class="card-item">
+                            <span>已租房源</span>
+                            <span class="badge badge-info" th:text="${rentedHouses}">7</span>
+                        </div>
+                        <div class="card-item">
+                            <span>房东人数</span>
+                            <strong th:text="${totalLandlords}">5</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="module-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-file-contract" style="color:var(--green);margin-right:6px;"></i>合同概览</h4>
+                        <a th:href="@{/order/list}" class="btn btn-outline btn-sm">查看全部</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-item">
+                            <span>进行中合同</span>
+                            <span class="badge badge-success" th:text="${activeOrders}">8</span>
+                        </div>
+                        <div class="card-item">
+                            <span>月租金收入</span>
+                            <strong class="price" th:text="'¥' + ${pendingRent}">0</strong>
+                        </div>
+                        <div class="card-item">
+                            <span>租客总数</span>
+                            <strong th:text="${totalTenants}">5</strong>
+                        </div>
+                        <div class="card-item">
+                            <span>待确认预约</span>
+                            <span class="badge badge-warning" th:text="${pendingViewings}">3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>

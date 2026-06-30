@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看房预约 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+    <div class="main-area">
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-calendar-check" style="color:var(--primary);margin-right:8px;"></i>看房预约</h2>
+                <div class="header-actions">
+                    <a th:href="@{/viewing/toAdd}" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i> 新增预约
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-toolbar">
+                    <span style="font-size:13px;color:var(--text-secondary);">共 <strong th:text="${#lists.size(viewings)}">0</strong> 条预约</span>
+                </div>
+                <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>房源</th>
+                            <th>租客</th>
+                            <th>联系电话</th>
+                            <th>预约时间</th>
+                            <th>状态</th>
+                            <th>备注</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="v : ${viewings}">
+                            <td><strong th:text="${v.houseTitle}"></strong></td>
+                            <td th:text="${v.tenantName}">周怡</td>
+                            <td th:text="${v.phone}">13911111111</td>
+                            <td th:text="${v.viewTime}">2025-06-06 10:00</td>
+                            <td>
+                                <span class="badge" th:classappend="${v.status == '待确认'} ? 'badge-warning' : (${v.status == '已确认'} ? 'badge-success' : (${v.status == '已看房'} ? 'badge-info' : 'badge-danger'))"
+                                      th:text="${v.status}">待确认</span>
+                            </td>
+                            <td th:text="${v.remark ?: '-'}">-</td>
+                            <td>
+                                <div class="row-actions">
+                                    <a th:if="${v.status == '待确认'}" th:href="@{/viewing/confirm/{id}(id=${v.id})}"
+                                       class="btn btn-success btn-xs">确认</a>
+                                    <a th:if="${v.status == '已确认'}" th:href="@{/viewing/complete/{id}(id=${v.id})}"
+                                       class="btn btn-outline btn-xs">完成看房</a>
+                                    <a th:if="${v.status == '待确认'}" th:href="@{/viewing/cancel/{id}(id=${v.id})}"
+                                       class="btn btn-danger btn-xs" onclick="return confirm('确认取消该预约吗？')">取消</a>
+                                    <a th:href="@{/viewing/delete/{id}(id=${v.id})}" class="btn btn-danger btn-xs"
+                                       onclick="return confirm('确认删除该预约记录吗？')">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(viewings)}">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <div class="empty-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+                                    <p>暂无看房预约</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>

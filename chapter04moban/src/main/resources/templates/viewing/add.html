@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增看房预约 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+    <div class="main-area">
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i>新增看房预约</h2>
+            </div>
+
+            <div class="form-card">
+                <div class="form-header"><h3>预约信息</h3></div>
+                <div class="form-body">
+                    <form th:action="@{/viewing/add}" method="post">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>房源 <span style="color:var(--rose);">*</span></label>
+                                <select name="houseId" required>
+                                    <option value="">请选择房源</option>
+                                    <option th:each="h : ${houses}" th:value="${h.id}"
+                                            th:text="${h.title + ' (' + h.houseNo + ')'}"></option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>租客 <span style="color:var(--rose);">*</span></label>
+                                <select name="tenantId" required>
+                                    <option value="">请选择租客</option>
+                                    <option th:each="t : ${tenants}" th:value="${t.id}" th:text="${t.realName}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>联系电话 <span style="color:var(--rose);">*</span></label>
+                                <input type="text" name="phone" placeholder="如：13911111111" required>
+                            </div>
+                            <div class="form-group">
+                                <label>预约时间 <span style="color:var(--rose);">*</span></label>
+                                <input type="datetime-local" name="viewTime" required>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="form-group full">
+                                <label>备注</label>
+                                <textarea name="remark" rows="2" placeholder="如：租客希望看朝南户型..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> 保存</button>
+                            <a th:href="@{/viewing/list}" class="btn btn-outline">返回</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑房源 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+    <div class="main-area">
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-pen-to-square" style="color:var(--primary);margin-right:8px;"></i>编辑房源</h2>
+            </div>
+
+            <div class="form-card">
+                <div class="form-header"><h3>编辑房源信息</h3></div>
+                <div class="form-body">
+                    <form th:action="@{/house/update}" method="post">
+                        <input type="hidden" name="id" th:value="${house.id}">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>房源名称 <span style="color:var(--rose);">*</span></label>
+                                <input type="text" name="title" th:value="${house.title}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>房源编号 <span style="color:var(--rose);">*</span></label>
+                                <input type="text" name="houseNo" th:value="${house.houseNo}" required>
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>房屋类型</label>
+                                <select name="type">
+                                    <option value="公寓" th:selected="${house.type == '公寓'}">公寓</option>
+                                    <option value="普通住宅" th:selected="${house.type == '普通住宅'}">普通住宅</option>
+                                    <option value="别墅" th:selected="${house.type == '别墅'}">别墅</option>
+                                    <option value="合租" th:selected="${house.type == '合租'}">合租</option>
+                                    <option value="loft" th:selected="${house.type == 'loft'}">loft</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>面积(m²)</label>
+                                <input type="number" step="0.01" name="area" th:value="${house.area}">
+                            </div>
+                            <div class="form-group">
+                                <label>月租金(元)</label>
+                                <input type="number" step="0.01" name="rentPrice" th:value="${house.rentPrice}">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>押金(元)</label>
+                                <input type="number" step="0.01" name="deposit" th:value="${house.deposit}">
+                            </div>
+                            <div class="form-group">
+                                <label>卧室数</label>
+                                <input type="number" name="bedrooms" th:value="${house.bedrooms}" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>客厅数</label>
+                                <input type="number" name="livingRooms" th:value="${house.livingRooms}" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>所在楼层</label>
+                                <input type="number" name="floor" th:value="${house.floor}">
+                            </div>
+                            <div class="form-group">
+                                <label>总楼层</label>
+                                <input type="number" name="totalFloors" th:value="${house.totalFloors}">
+                            </div>
+                            <div class="form-group">
+                                <label>装修情况</label>
+                                <select name="decoration">
+                                    <option value="豪装" th:selected="${house.decoration == '豪装'}">豪装</option>
+                                    <option value="精装" th:selected="${house.decoration == '精装'}">精装</option>
+                                    <option value="简装" th:selected="${house.decoration == '简装'}">简装</option>
+                                    <option value="毛坯" th:selected="${house.decoration == '毛坯'}">毛坯</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>省</label>
+                                <input type="text" name="province" th:value="${house.province}">
+                            </div>
+                            <div class="form-group">
+                                <label>市</label>
+                                <input type="text" name="city" th:value="${house.city}">
+                            </div>
+                            <div class="form-group">
+                                <label>区</label>
+                                <input type="text" name="district" th:value="${house.district}">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>详细地址</label>
+                                <input type="text" name="address" th:value="${house.address}">
+                            </div>
+                        </div>
+                        <div class="form-row triple">
+                            <div class="form-group">
+                                <label>朝向</label>
+                                <select name="orientation">
+                                    <option value="南" th:selected="${house.orientation == '南'}">南</option>
+                                    <option value="北" th:selected="${house.orientation == '北'}">北</option>
+                                    <option value="东" th:selected="${house.orientation == '东'}">东</option>
+                                    <option value="西" th:selected="${house.orientation == '西'}">西</option>
+                                    <option value="南北" th:selected="${house.orientation == '南北'}">南北</option>
+                                    <option value="东南" th:selected="${house.orientation == '东南'}">东南</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>状态</label>
+                                <select name="status">
+                                    <option value="待租" th:selected="${house.status == '待租'}">待租</option>
+                                    <option value="已租" th:selected="${house.status == '已租'}">已租</option>
+                                    <option value="下架" th:selected="${house.status == '下架'}">下架</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>房东</label>
+                                <select name="landlordId">
+                                    <option th:each="l : ${landlords}" th:value="${l.id}"
+                                            th:text="${l.realName}" th:selected="${l.id == house.landlordId}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full">
+                                <label>配套设施</label>
+                                <div class="check-group">
+                                    <label><input type="checkbox" name="hasElevator" value="1" th:checked="${house.hasElevator == 1}"> 电梯</label>
+                                    <label><input type="checkbox" name="hasParking" value="1" th:checked="${house.hasParking == 1}"> 车位</label>
+                                    <label><input type="checkbox" name="hasHeating" value="1" th:checked="${house.hasHeating == 1}"> 暖气</label>
+                                    <label><input type="checkbox" name="hasAc" value="1" th:checked="${house.hasAc == 1}"> 空调</label>
+                                    <label><input type="checkbox" name="hasWifi" value="1" th:checked="${house.hasWifi == 1}"> WiFi</label>
+                                    <label><input type="checkbox" name="hasBalcony" value="1" th:checked="${house.hasBalcony == 1}"> 阳台</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row single">
+                            <div class="form-group full">
+                                <label>房源描述</label>
+                                <textarea name="description" rows="3" th:text="${house.description}"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> 保存修改</button>
+                            <a th:href="@{/house/list}" class="btn btn-outline">返回</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>

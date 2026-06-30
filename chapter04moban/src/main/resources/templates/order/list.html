@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合同管理 - 租房管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/house-style.css}">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{/js/jquery.min.js}"></script>
+</head>
+<body>
+<div class="app-container">
+    <div th:replace="~{fragments/common :: sidebar}"></div>
+    <div class="main-area">
+        <div th:replace="~{fragments/common :: topbar}"></div>
+
+        <div class="content">
+            <div class="page-header">
+                <h2><i class="fa-solid fa-file-contract" style="color:var(--primary);margin-right:8px;"></i>合同管理</h2>
+                <div class="header-actions">
+                    <a th:href="@{/order/toAdd}" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i> 新增合同
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-toolbar">
+                    <span style="font-size:13px;color:var(--text-secondary);">共 <strong th:text="${#lists.size(orders)}">0</strong> 份合同</span>
+                    <form th:action="@{/order/search}" method="post" class="search-form">
+                        <input type="text" name="keyword" th:value="${keyword}" placeholder="搜索合同编号...">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-search"></i> 搜索</button>
+                    </form>
+                </div>
+                <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>合同编号</th>
+                            <th>房源</th>
+                            <th>租客</th>
+                            <th>房东</th>
+                            <th>起租日期</th>
+                            <th>截止日期</th>
+                            <th>月租金</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="o : ${orders}">
+                            <td th:text="${o.orderNo}">ORD202503001</td>
+                            <td>
+                                <strong th:text="${o.houseTitle}"></strong>
+                                <div style="font-size:11px;color:var(--text-light);" th:text="${o.houseNo}"></div>
+                            </td>
+                            <td th:text="${o.tenantName}">周怡</td>
+                            <td th:text="${o.landlordName}">张三</td>
+                            <td th:text="${o.startDate}">2025-03-01</td>
+                            <td th:text="${o.endDate}">2026-02-28</td>
+                            <td><span class="price" th:text="'¥' + o.rentPrice">0</span></td>
+                            <td>
+                                <span class="badge" th:classappend="${o.status == '进行中'} ? 'badge-success' : (${o.status == '已退租'} ? 'badge-default' : 'badge-danger')"
+                                      th:text="${o.status}">进行中</span>
+                            </td>
+                            <td>
+                                <div class="row-actions">
+                                    <a th:href="@{/order/toEdit/{id}(id=${o.id})}" class="btn btn-outline btn-xs">
+                                        <i class="fa-solid fa-pen-to-square"></i> 编辑
+                                    </a>
+                                    <a th:href="@{/order/delete/{id}(id=${o.id})}" class="btn btn-danger btn-xs"
+                                       onclick="return confirm('确认删除该合同吗？')">
+                                        <i class="fa-solid fa-trash"></i> 删除
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(orders)}">
+                            <td colspan="9">
+                                <div class="empty-state">
+                                    <div class="empty-icon"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+                                    <p>暂无合同数据</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: base-js}"></div>
+</body>
+</html>
